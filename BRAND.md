@@ -10,7 +10,7 @@
 | Font | Cairo (400/500/600/700) — bundled locally via `@fontsource/cairo` |
 | Voice | Confident, clear, refined — simple formal Arabic, no exaggeration or invented promises |
 | Positioning | Business management system **for any retail/trade business**, with optional modules |
-| Contact | WhatsApp: `01104391245` (floating button + footer + CTA, `wa.me` link with prefilled message) |
+| Contact | WhatsApp: `01104391245` (floating button + footer + CTA, `wa.me` link with prefilled message) · Facebook: https://www.facebook.com/profile.php?id=61598129781355 |
 
 ## 1. Positioning & Voice
 
