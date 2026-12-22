@@ -1,0 +1,25 @@
+---
+// Static hero emblem: the official logo presented flat and upright at
+// full quality (no 3D coin, no spin/float animation). A soft brand-blue
+// halo and a faint static starfield sit behind it in CSS only, so the
+// hero renders instantly, works without WebGL, and respects
+// prefers-reduced-motion by construction. A flame/glow effect was
+// deliberately omitted: the artwork already carries its exhaust
+// stripes, and extra effects only muddied the mark.
+import { Image } from 'astro:assets';
+import logoImg from '../assets/logo.png';
+---
+
+<div class="rocket-stage" aria-hidden="true">
+  <span class="rocket-halo"></span>
+  <span class="rocket-stars"></span>
+  <Image
+    src={logoImg}
+    alt=""
+    width={800}
+    widths={[320, 480, 640, 800]}
+    class="rocket-logo"
+    loading="eager"
+    fetchpriority="high"
+  />
+</div>

@@ -1,0 +1,21 @@
+{
+  "name": "rocket-system-2-landing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Landing page for Rocket System 2 (Arabic RTL, built with Astro)",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource/cairo": "^5.3.1",
+    "astro": "^5.13.0",
+    "sharp": "^0.35.6",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0"
+  }
+}

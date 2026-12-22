@@ -1,0 +1,219 @@
+---
+import '@fontsource/cairo/400.css';
+import '@fontsource/cairo/500.css';
+import '@fontsource/cairo/600.css';
+import '@fontsource/cairo/700.css';
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import whatsapp from '../data/whatsapp.json';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = 'Rocket System 2 | نظام إدارة الأنشطة التجارية',
+  description = 'نظام سطح مكتب عربي متكامل لأي نشاط تجاري — ملابس، موبايلات، قطع غيار، تجزئة وجملة: مبيعات ومخزون وعملاء ومشتريات وموظفين وتقارير وفواتير PDF بهوية متجرك، مع مستخدمين وصلاحيات ونسخ احتياطي آمن وموديولات اختيارية.',
+} = Astro.props as Props;
+const base = import.meta.env.BASE_URL;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://hmh-3080.github.io').href;
+const ogImage = new URL(`${base}logo.png`, Astro.site ?? 'https://hmh-3080.github.io').href;
+const waMessage = encodeURIComponent('مرحبًا، عايز أعرف تفاصيل Rocket System 2 وطريقة التركيب.');
+const waUrl = `https://wa.me/201104391245?text=${waMessage}`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Rocket System 2',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Windows, Linux',
+  inLanguage: 'ar',
+  description,
+  offers: {
+    '@type': 'Offer',
+    price: '5000',
+    priceCurrency: 'EGP',
+  },
+  author: {
+    '@type': 'Person',
+    name: 'Hassan Mohamed',
+    url: 'https://github.com/HMH-3080',
+  },
+};
+---
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0B1B36" />
+    <link rel="icon" type="image/png" href={`${base}logo.png`} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ar_EG" />
+    <meta property="og:site_name" content="Rocket System 2" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <title>{title}</title>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <style>html, body { overflow-x: clip; }</style>
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+    <header class="site-nav">
+      <div class="container nav-inner">
+        <a class="brand-lockup" href={`${base}`}>
+          <Logo height={32} suffix="nav" />
+          <span class="brand-word">
+            <span class="brand-name" dir="ltr">Rocket System 2</span>
+            <span class="brand-sub" dir="ltr">ERP / POS · v3.9.0</span>
+          </span>
+        </a>
+        <nav class="nav-links" aria-label="التنقل الرئيسي">
+          <a href="#features">المزايا</a>
+          <a href="#modules">الموديولات</a>
+          <a href="#shots">لقطات النظام</a>
+          <a href="#custom">التخصيص</a>
+          <a href="#pricing">الأسعار</a>
+          <a href="#faq">الأسئلة</a>
+          <a class="btn btn-primary btn-sm nav-cta" href="#contact">تواصل معنا</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <div class="footer-brand">
+            <a class="brand-lockup" href={`${base}`}>
+              <Logo height={30} suffix="footer" />
+              <span class="brand-word">
+                <span class="brand-name" dir="ltr">Rocket System 2</span>
+                <span class="brand-sub" dir="ltr">ERP / POS · v3.9.0</span>
+              </span>
+            </a>
+            <p>
+              نظام إدارة متكامل لأي نشاط تجاري، مبيعات ومخزون وعملاء
+              ومشتريات وتقارير وموارد بشرية، في تطبيق سطح مكتب عربي واحد يعمل على جهازك.
+            </p>
+          </div>
+          <nav class="footer-links" aria-label="روابط سريعة">
+            <a href="#features">المزايا</a>
+            <a href="#modules">الموديولات الاختيارية</a>
+            <a href="#shots">لقطات النظام</a>
+            <a href="#custom">التخصيص</a>
+            <a href="#pricing">الأسعار</a>
+            <a href="#faq">الأسئلة الشائعة</a>
+          </nav>
+          <div class="footer-contact">
+            <span class="footer-contact-label">تواصل مباشر</span>
+            <a href={waUrl} target="_blank" rel="noopener">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={whatsapp.path} /></svg>
+              واتساب: <span dir="ltr">01104 391245</span>
+            </a>
+            <a href="tel:01044050778">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 2 2.3z"/></svg>
+              موبايل: <span dir="ltr">01044 050778</span>
+            </a>
+            <a href="https://github.com/HMH-3080" target="_blank" rel="noopener">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+              GitHub المطور
+            </a>
+          </div>
+        </div>
+        <div class="footer-base">
+          <span>© 2026 <span dir="ltr">Rocket System 2</span>. جميع الحقوق محفوظة.</span>
+          <span>لقطات النظام ببيانات تجريبية لأغراض العرض.</span>
+        </div>
+      </div>
+    </footer>
+
+    <a
+      class="wa-fab"
+      href={waUrl}
+      target="_blank"
+      rel="noopener"
+      aria-label="تواصل معنا عبر واتساب على الرقم 01104 391245"
+      title="واتساب 01104 391245"
+    >
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={whatsapp.path} /></svg>
+    </a>
+
+    <script>
+      // Scroll reveal: opacity/transform only, elements visible without JS.
+      const revealEls = document.querySelectorAll('[data-reveal]');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in');
+                io.unobserve(entry.target);
+              }
+            }
+          },
+          { threshold: 0.12 }
+        );
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('in'));
+      }
+
+      // Factual stat counters count up once when they enter view
+      // (skipped entirely under reduced motion; final values are the
+      // server-rendered text, so no-JS shows them correct).
+      const counters = document.querySelectorAll('.stat-num[data-count]');
+      if (counters.length && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const cio = new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            cio.unobserve(entry.target);
+            const el = entry.target as HTMLElement;
+            const target = parseInt(el.getAttribute('data-count') ?? '0', 10);
+            const t0 = performance.now();
+            const tick = (now: number) => {
+              const p = Math.min(1, (now - t0) / 900);
+              el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
+              if (p < 1) requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+          }
+        }, { threshold: 0.4 });
+        counters.forEach((el) => cio.observe(el));
+      }
+
+      // Highlight the section currently in view in the sticky header.
+      const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.nav-links a[href^="#"]'));
+      const sections = navLinks
+        .map((a) => document.querySelector<HTMLElement>(a.getAttribute('href') ?? ''))
+        .filter((el): el is HTMLElement => Boolean(el));
+      if (sections.length && 'IntersectionObserver' in window) {
+        const navObserver = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              const id = `#${entry.target.id}`;
+              navLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === id));
+            }
+          },
+          { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
+        );
+        sections.forEach((section) => navObserver.observe(section));
+      }
+    </script>
+  </body>
+</html>

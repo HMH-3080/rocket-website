@@ -1,0 +1,18 @@
+---
+import { Image } from 'astro:assets';
+import logoImg from '../assets/logo.png';
+
+interface Props {
+  height?: number;
+  suffix?: string;
+}
+const { height = 34 } = Astro.props as Props;
+---
+
+<Image
+  src={logoImg}
+  alt="شعار Rocket System 2"
+  width={height * 4}
+  widths={[64, 128, 256, 512]}
+  style={`height:${height}px;width:auto;display:block`}
+/>
