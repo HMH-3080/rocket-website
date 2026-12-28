@@ -53,6 +53,6 @@ rocket-website/
 
 ## Screenshots
 
-Screenshots in `src/assets/shots/` are captured from a real running build of the application. Core system screens appear in the main gallery. Optional module screens (Mobile Devices and AI Assistant) are shown separately inside the optional modules section of the landing page.
+Screenshots in `src/assets/shots/` are captured from a real running build of the application. The hero window's tab strip carries every screen: the 19 core screens first, then the two optional module screens (Mobile Devices and AI Assistant) tagged «اختياري», which are also detailed in the optional-modules section.
 
 When adding new screens, capture them at full window size and add them to the `shots` array in `src/pages/index.astro` (or to the optional module cards when they belong to an opt-in module).
