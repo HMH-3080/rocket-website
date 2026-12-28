@@ -24,7 +24,7 @@ import mobileDevicesImg from '../assets/shots/mobile-devices.png';
 import aiImg from '../assets/shots/ai.png';
 import platforms from '../data/platforms.json';
 
-const waUrl = `https://wa.me/201104391245?text=${encodeURIComponent('مرحبًا، عايز أعرف تفاصيل Rocket System 2 وطريقة التركيب.')}`;
+const waUrl = `https://wa.me/201104391245?text=${encodeURIComponent('مرحبًا، عايز أعرف تفاصيل Rocket System 2.')}`;
 
 // 19 real screens of the running app — the hero window's tab strip IS the gallery.
 const shots = [
@@ -187,7 +187,7 @@ const faqs = [
   ['هل يناسب مجالي؟ مثلًا محل ملابس أو موبايلات؟', 'نعم، النظام مبني لأي نشاط تجاري يبيع ويخزّن: ملابس وأحذية (مقاسات وألوان وباركود لكل متغير)، موبايلات وإلكترونيات (IMEI/سيريال وضمان عبر الموديول الاختياري)، قطع غيار، مستلزمات يومية، تجزئة أو جملة. المخازن والصلاحيات والتقارير تتظبط على مقاس نشاطك.'],
   ['هل مساعد الذكاء الاصطناعي يعمل تلقائيًا؟', 'لا. الميزة اختيارية ومعطّلة افتراضيًا في النسخ المباعة. عند تفعيلها من الإعدادات تحتاج اتصال إنترنت، ولا تنفّذ أي إجراء إلا بعد موافقتك الصريحة.'],
   ['هل يعمل على أكثر من جهاز أو فرع؟', 'ندعم توصيل أكثر من جهاز على نفس النظام: شبكة داخلية LAN لمحلك الواحد، أو شبكة موزعة عبر الإنترنت WAN لفروع متباعدة. أخبرنا بعدد أجهزتك وفروعك وسنقترح التكوين الأنسب ونجهّزه لك.'],
-  ['كيف أحصل على نسخة وأبدأ التشغيل؟', 'البيع مباشر لمرة واحدة بلا اشتراكات، ويشمل التركيب وتجهيز بيانات النشاط والمتابعة بعد التشغيل. تواصل معنا عبر واتساب وسنرتب معك موعد التجهيز والتدريب.'],
+  ['كيف أحصل على نسخة وأبدأ التشغيل؟', 'البيع مباشر لمرة واحدة بلا اشتراكات، ويشمل تجهيز بيانات النشاط والمتابعة بعد التشغيل. تواصل معنا عبر واتساب وسنرتب معك موعد التجهيز والتدريب.'],
 ];
 ---
 
@@ -203,7 +203,7 @@ const faqs = [
         </p>
         <div class="hero-price">
           <strong class="num">5,000 <small>ج.م</small></strong>
-          <span>نسخة كاملة لجهاز واحد · دفعة واحدة بلا اشتراكات · مصاريف التركيب مجانية</span>
+          <span>نسخة كاملة لجهاز واحد · دفعة واحدة بلا اشتراكات</span>
         </div>
         <div class="hero-cta">
           <a class="btn btn-paper" href={waUrl} target="_blank" rel="noopener">اطلب نسخة عبر واتساب</a>
@@ -358,6 +358,7 @@ const faqs = [
               <span class="plate-state"><span class="switch" aria-hidden="true"></span> معطّل افتراضيًا · يُفعّل من الإعدادات</span>
             </div>
           </header>
+          <a class="plate-jump" href="#screens" data-jump="mobile-devices">شوف الشاشة في نافذة «الشاشات» أعلى الصفحة ↑</a>
           <p class="plate-desc">
             سجل أجهزة كامل فوق نفس شاشات المخزون والبيع: كل وحدة بالـ IMEI/السيريال،
             حالتها وسعرها وضمانها في مكان واحد.
@@ -402,6 +403,7 @@ const faqs = [
               <span class="plate-state"><span class="switch" aria-hidden="true"></span> معطّل افتراضيًا · يحتاج إنترنت</span>
             </div>
           </header>
+          <a class="plate-jump" href="#screens" data-jump="ai">شوف الشاشة في نافذة «الشاشات» أعلى الصفحة ↑</a>
           <p class="plate-desc">
             اسأل بالعربية عن بياناتك واحصل على إجابة من قاعدة بياناتك نفسها،
             وتقرير جاهز أو إجراء لا يُنفَّذ إلا بموافقتك.
@@ -446,8 +448,7 @@ const faqs = [
       <header class="sec-head">
         <h2>سعر واضح… دفعة واحدة بلا اشتراكات</h2>
         <p>
-          تملك نسختك من Rocket System 2 وتعمل على جهازك دون رسوم شهرية أو اشتراكات.
-          مصاريف التركيب مجانية — وكذلك ضبط بيانات النشاط والمتابعة بعد التشغيل —
+          تملك نسختك من Rocket System 2 وتعمل على جهازك دون رسوم شهرية أو اشتراكات،
           والنسخ الإضافية في نفس الفرع بسعر مخفّض.
         </p>
       </header>
@@ -465,19 +466,14 @@ const faqs = [
             <strong class="num">+2,000 <small>ج.م</small></strong>
           </li>
           <li>
-            <span>مصاريف تركيب النظام</span>
+            <span>تجهيز بيانات النشاط وضبطه على مقاس نشاطك</span>
             <i aria-hidden="true"></i>
-            <span class="inv-free">مجانًا</span>
-          </li>
-          <li>
-            <span>ضبط بيانات النشاط وتجهيزه لنشاطك</span>
-            <i aria-hidden="true"></i>
-            <span class="inv-free">مجانًا</span>
+            <span class="inv-incl">مشمول</span>
           </li>
           <li>
             <span>المتابعة بعد التشغيل</span>
             <i aria-hidden="true"></i>
-            <span class="inv-free">مجانًا</span>
+            <span class="inv-incl">مشمول</span>
           </li>
           <li>
             <span>اشتراكات شهرية</span>
@@ -490,7 +486,7 @@ const faqs = [
           <strong class="num">5,000 <small>ج.م</small></strong>
         </div>
         <div class="inv-foot">
-          <p>البيع مباشر لمرة واحدة، ومصاريف التركيب مجانية — للطلب والاستفسار تواصل معنا عبر واتساب.</p>
+          <p>البيع مباشر لمرة واحدة — للطلب والاستفسار تواصل معنا عبر واتساب.</p>
           <a class="btn btn-solid" href={waUrl} target="_blank" rel="noopener">اطلب نسخة عبر واتساب</a>
         </div>
       </div>
@@ -688,7 +684,7 @@ const faqs = [
     <div class="wrap cta-in">
       <div class="cta-copy">
         <h2>جاهز ترتّب شغل المحل؟</h2>
-        <p>ابعتلنا على واتساب بطبيعة نشاطك وعدد الأجهزة، ونساعدك تختار النسخة والتكوين المناسب ونرتب موعد التركيب.</p>
+        <p>ابعتلنا على واتساب بطبيعة نشاطك وعدد الأجهزة، ونساعدك تختار النسخة والتكوين المناسب لشغلك.</p>
       </div>
       <div class="cta-actions">
         <a class="btn btn-paper" href={waUrl} target="_blank" rel="noopener">
@@ -740,6 +736,17 @@ const faqs = [
         ev.preventDefault();
         activate(tabs[next], true);
       }
+    });
+
+    // Module plates: jump straight to that module's screen in the hero window.
+    document.querySelectorAll<HTMLAnchorElement>('[data-jump]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const btn = tabs.find((b) => b.getAttribute('data-target') === link.getAttribute('data-jump'));
+        if (!btn) return;
+        e.preventDefault();
+        activate(btn);
+        document.getElementById('screens')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
     });
 
     // Lightbox.

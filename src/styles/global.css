@@ -627,6 +627,17 @@ section[id], main[id] { scroll-margin-top: 76px; }
 .plate-list { margin: 0; padding-inline-start: 18px; color: var(--ink-inv-2); font-size: 13.5px; line-height: 1.85; }
 .plate-list li::marker { color: var(--brand-light); }
 .plate-note { margin: 0; color: var(--ink-inv-3); font-size: 12.5px; }
+.plate-jump {
+  align-self: flex-start;
+  margin-top: -4px;
+  padding-bottom: 1px;
+  border-bottom: 1px dashed currentColor;
+  color: var(--brand-light);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.plate-jump:hover { color: var(--white); }
 
 /* -------------------------------------------------------------------------- */
 /* Pricing — an invoice slip, not three price cards                           */
@@ -656,7 +667,7 @@ section[id], main[id] { scroll-margin-top: 76px; }
 }
 .inv-lines strong { color: var(--ink); font-size: 15px; font-weight: 700; }
 .inv-lines small { font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
-.inv-free { color: var(--emerald); font-size: 13px; font-weight: 700; }
+.inv-incl { color: var(--emerald); font-size: 13px; font-weight: 700; }
 .inv-none { color: var(--ink-3); font-size: 13px; font-weight: 600; }
 
 .inv-total {

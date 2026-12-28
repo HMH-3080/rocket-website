@@ -18,7 +18,7 @@ const {
 const base = import.meta.env.BASE_URL;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://hmh-3080.github.io').href;
 const ogImage = new URL(`${base}logo.png`, Astro.site ?? 'https://hmh-3080.github.io').href;
-const waMessage = encodeURIComponent('مرحبًا، عايز أعرف تفاصيل Rocket System 2 وطريقة التركيب.');
+const waMessage = encodeURIComponent('مرحبًا، عايز أعرف تفاصيل Rocket System 2.');
 const waUrl = `https://wa.me/201104391245?text=${waMessage}`;
 const jsonLd = {
   '@context': 'https://schema.org',
