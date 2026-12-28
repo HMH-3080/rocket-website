@@ -219,7 +219,8 @@ const faqs = [
 
       <div class="hero-win">
         <div class="win">
-          <div class="win-tabs" role="tablist" aria-label="شاشات النظام">
+          <div class="tabs-wrap">
+            <div class="win-tabs" role="tablist" aria-label="شاشات النظام">
             {shots.map((s, i) => (
               <button
                 class="wtab"
@@ -234,6 +235,13 @@ const faqs = [
                 {s.optional && <span class="opt">اختياري</span>}
               </button>
             ))}
+            </div>
+            <button class="tabnav tabnav-prev" type="button" aria-label="تبويبات سابقة">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+            <button class="tabnav tabnav-next" type="button" aria-label="تبويبات تالية">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+            </button>
           </div>
 
           <div class="win-body">
@@ -643,7 +651,7 @@ const faqs = [
               <svg viewBox="0 0 24 24" fill="currentColor" role="img" aria-label={p.name}><path d={p.path} /></svg>
             </span>
             <div class="plat-body">
-              <h3 dir="ltr">{p.name}</h3>
+              <h3><bdi dir="ltr">{p.name}</bdi></h3>
               <p>{p.sub}</p>
             </div>
             <span class:list={['plat-state', p.available ? 'is-ready' : 'is-soon']}>{p.status}</span>
@@ -723,6 +731,37 @@ const faqs = [
       btn.tabIndex = i === 0 ? 0 : -1;
       btn.addEventListener('click', () => activate(btn));
     });
+
+    // Scroll affordances so every tab — including the two optional module
+    // screens at the far end — is reachable without a hidden horizontal scroll.
+    const strip = document.querySelector<HTMLElement>('.win-tabs');
+    const prevBtn = document.querySelector<HTMLButtonElement>('.tabnav-prev');
+    const nextBtn = document.querySelector<HTMLButtonElement>('.tabnav-next');
+    if (strip && prevBtn && nextBtn) {
+      const maxScroll = () => Math.max(0, strip.scrollWidth - strip.clientWidth);
+      const offset = () => Math.min(Math.abs(strip.scrollLeft), maxScroll());
+      const wrap = strip.closest<HTMLElement>('.tabs-wrap');
+      const syncStrip = () => {
+        const max = maxScroll();
+        const overflow = max > 4;
+        wrap?.classList.toggle('has-scroll', overflow);
+        prevBtn.hidden = !overflow;
+        nextBtn.hidden = !overflow;
+        if (!overflow) return;
+        prevBtn.disabled = offset() <= 2;
+        nextBtn.disabled = offset() >= max - 2;
+      };
+      const nudge = (dir: 'prev' | 'next') => {
+        const rtl = getComputedStyle(strip).direction === 'rtl';
+        const step = 260 * (dir === 'next' ? 1 : -1);
+        strip.scrollBy({ left: rtl ? -step : step, behavior: 'smooth' });
+      };
+      prevBtn.addEventListener('click', () => nudge('prev'));
+      nextBtn.addEventListener('click', () => nudge('next'));
+      strip.addEventListener('scroll', syncStrip, { passive: true });
+      window.addEventListener('resize', syncStrip);
+      syncStrip();
+    }
     document.querySelector('.win-tabs')?.addEventListener('keydown', (e) => {
       const idx = tabs.indexOf(document.activeElement as HTMLButtonElement);
       if (idx < 0) return;

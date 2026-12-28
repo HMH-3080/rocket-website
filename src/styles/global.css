@@ -317,16 +317,70 @@ section[id], main[id] { scroll-margin-top: 76px; }
   animation: win-in .7s cubic-bezier(.2, .7, .2, 1) both;
 }
 
+.tabs-wrap { position: relative; }
+/* soft edges so tabs slide under the arrows instead of being cut hard (RTL: strip runs right → left) */
+.tabs-wrap::before,
+.tabs-wrap::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  z-index: 1;
+  width: 44px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .16s ease;
+}
+.tabs-wrap::before {
+  inset-inline-start: 0;
+  background: linear-gradient(to left, var(--sunken) 42%, transparent);
+}
+.tabs-wrap::after {
+  inset-inline-end: 0;
+  background: linear-gradient(to right, var(--sunken) 42%, transparent);
+}
+.tabs-wrap.has-scroll::before,
+.tabs-wrap.has-scroll::after { opacity: 1; }
 .win-tabs {
   display: flex;
   gap: 2px;
   overflow-x: auto;
-  padding: 6px 8px 0;
+  padding: 6px 34px 0;
   background: var(--sunken);
   border-bottom: 1px solid var(--line);
-  scrollbar-width: thin;
-  scrollbar-color: var(--slate-300) transparent;
+  scrollbar-width: none;
 }
+.win-tabs::-webkit-scrollbar { display: none; }
+/* arrow buttons that walk the tab strip — the module screens live at its far end */
+.tabnav {
+  position: absolute;
+  inset-block-start: 6px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: color .14s ease, border-color .14s ease;
+}
+.tabnav[hidden] { display: none; }
+.tabnav-prev { inset-inline-start: 6px; }
+.tabnav-next { inset-inline-end: 6px; }
+.tabnav svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tabnav:hover:not([disabled]) { color: var(--brand); border-color: var(--brand); }
+.tabnav[disabled] { opacity: .35; cursor: default; }
 .wtab {
   flex: none;
   display: inline-flex;
@@ -405,7 +459,7 @@ section[id], main[id] { scroll-margin-top: 76px; }
 
 .win-note {
   margin: 0;
-  color: var(--ink-inv-3);
+  color: var(--ink-inv-2);
   font-size: 12.5px;
   line-height: 1.75;
   max-width: 62ch;
@@ -532,6 +586,8 @@ section[id], main[id] { scroll-margin-top: 76px; }
   font-size: 14px;
   line-height: 1.8;
 }
+/* trade examples have no icon column — the row body takes the full width */
+.row.trade-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
 
 /* -------------------------------------------------------------------------- */
 /* Optional modules — midnight plates with a real off switch                  */
@@ -1016,6 +1072,10 @@ section[id], main[id] { scroll-margin-top: 76px; }
   .foot-grid { grid-template-columns: 1fr; }
   .cta-in { align-items: flex-start; }
   .hero-price { max-width: none; }
+  .win-tabs { padding: 6px 30px 0; }
+  .tabnav { width: 24px; height: 24px; }
+  .tabs-wrap::before,
+  .tabs-wrap::after { width: 36px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
